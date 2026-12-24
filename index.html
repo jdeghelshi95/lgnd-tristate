@@ -245,6 +245,147 @@
   .footer-col a{ display:block; color:var(--bone-dim); text-decoration:none; font-size:14.5px; margin-bottom:7px; }
   .footer-col a:hover{ color:var(--bone); }
   .footer-bottom{ margin-top:44px; padding-top:22px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--bone-faint); letter-spacing:0.04em; }
+
+  /* ---------- PRÓXIMOS TOPS (TRAILER) ---------- */
+  .trailer{
+    position:relative; padding:0; background:#050403; overflow:hidden; isolation:isolate;
+  }
+  .trailer::before{ /* film grain */
+    content:""; position:absolute; inset:-50%; z-index:3; pointer-events:none; opacity:0.13; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 0.9s steps(6) infinite;
+  }
+  @keyframes grain{
+    0%{ transform:translate(0,0);} 20%{ transform:translate(-4%,3%);} 40%{ transform:translate(3%,-5%);}
+    60%{ transform:translate(-2%,-3%);} 80%{ transform:translate(5%,4%);} 100%{ transform:translate(0,0);}
+  }
+  .trailer::after{ /* ember glow */
+    content:""; position:absolute; left:50%; top:38%; width:120vw; height:70vh; transform:translate(-50%,-50%); z-index:-1;
+    background:radial-gradient(closest-side, rgba(255,90,31,0.20), rgba(200,30,26,0.07) 55%, transparent 75%);
+    animation:breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe{ 0%,100%{ opacity:0.65;} 50%{ opacity:1;} }
+  .letterbox{ height:clamp(26px,5vw,58px); background:#000; position:relative; z-index:4; }
+  .letterbox.top{ border-bottom:1px solid rgba(245,237,225,0.07); }
+  .letterbox.bottom{ border-top:1px solid rgba(245,237,225,0.07); }
+  .trailer-inner{ position:relative; z-index:2; padding:84px 0 96px; }
+
+  .trailer-intro{ text-align:center; margin-bottom:62px; }
+  .rating-card{
+    display:inline-block; border:1px solid rgba(245,237,225,0.4); padding:9px 18px;
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--bone-dim);
+  }
+  .rating-card b{ color:var(--orange-2); font-weight:600; }
+  .trailer-title{
+    font-size:clamp(46px,11.5vw,160px); line-height:0.9; margin:30px 0 16px; color:var(--bone);
+    letter-spacing:0.5em; opacity:0; filter:blur(14px);
+    transition:letter-spacing 2.4s cubic-bezier(.16,.8,.2,1), opacity 1.6s ease, filter 1.8s ease;
+    text-shadow:0 0 70px rgba(255,90,31,0.45);
+    white-space:nowrap;
+  }
+  .trailer.is-live .trailer-title{ letter-spacing:0.03em; opacity:1; filter:blur(0); }
+  .trailer-tagline{
+    font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:clamp(17px,2.4vw,24px);
+    letter-spacing:0.3em; text-transform:uppercase; color:var(--orange-2); margin:0;
+    opacity:0; transition:opacity 1.4s ease 1.3s;
+  }
+  .trailer.is-live .trailer-tagline{ opacity:1; }
+
+  .posters{ display:grid; grid-template-columns:1fr; gap:22px; }
+  @media (min-width:820px){ .posters{ grid-template-columns:repeat(3,1fr); gap:26px; } }
+  .poster{
+    position:relative; aspect-ratio:2/3; overflow:hidden; background:#0a0806;
+    border:1px solid rgba(245,237,225,0.16);
+    display:flex; flex-direction:column; justify-content:flex-end; padding:26px 22px 24px;
+    opacity:0; transform:translateY(46px) scale(0.97);
+    transition:opacity 1s ease, transform 1.1s cubic-bezier(.16,.8,.2,1), border-color 0.3s ease, box-shadow 0.4s ease;
+  }
+  @media (max-width:819px){ .poster{ aspect-ratio:4/5; max-width:460px; width:100%; margin:0 auto; } }
+  .trailer.is-live .poster{ opacity:1; transform:none; }
+  .trailer.is-live .poster:nth-child(1){ transition-delay:1.5s,1.5s,0s,0s; }
+  .trailer.is-live .poster:nth-child(2){ transition-delay:1.85s,1.85s,0s,0s; }
+  .trailer.is-live .poster:nth-child(3){ transition-delay:2.2s,2.2s,0s,0s; }
+  .poster:hover{ border-color:var(--orange); box-shadow:0 0 60px rgba(255,90,31,0.28); }
+  .poster-bg{
+    position:absolute; inset:-8%; z-index:0; background-size:cover; background-position:center;
+    filter:blur(9px) brightness(0.56) saturate(1.25) contrast(1.15);
+    transform:scale(1.08); animation:drift 22s ease-in-out infinite alternate;
+  }
+  .poster:nth-child(2) .poster-bg{ animation-duration:27s; animation-direction:alternate-reverse; }
+  .poster:nth-child(3) .poster-bg{ animation-duration:31s; }
+  @keyframes drift{ from{ transform:scale(1.08) translate(-2%,-1%);} to{ transform:scale(1.2) translate(2%,2%);} }
+  .poster::before{ content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(5,4,3,0.55) 0%, rgba(5,4,3,0.1) 34%, rgba(5,4,3,0.92) 84%); }
+  .poster::after{ /* scan line */
+    content:""; position:absolute; left:0; right:0; top:-20%; height:18%; z-index:2; pointer-events:none;
+    background:linear-gradient(180deg, transparent, rgba(255,138,61,0.13), transparent);
+    animation:scan 5.5s linear infinite;
+  }
+  .poster:nth-child(2)::after{ animation-delay:1.8s; }
+  .poster:nth-child(3)::after{ animation-delay:3.4s; }
+  @keyframes scan{ from{ top:-20%;} to{ top:110%;} }
+  .poster > *:not(.poster-bg){ position:relative; z-index:3; }
+  .poster-index{
+    position:absolute !important; top:20px; left:22px;
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.14em; color:var(--bone-dim); text-transform:uppercase;
+  }
+  .poster-rec{
+    position:absolute !important; top:20px; right:22px; display:flex; align-items:center; gap:7px;
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.14em; color:var(--bone-dim);
+  }
+  .poster-rec i{ width:8px; height:8px; border-radius:50%; background:var(--ember); box-shadow:0 0 12px var(--ember); animation:blink 1.3s steps(2) infinite; }
+  @keyframes blink{ 50%{ opacity:0.15;} }
+  .poster-top{ font-family:'Anton',sans-serif; font-size:clamp(30px,4vw,42px); line-height:1; color:var(--bone); letter-spacing:0.04em; }
+  .poster-num{ position:relative; display:inline-block; margin:4px 0 16px; line-height:1; }
+  .poster-digits{
+    font-family:'Anton',sans-serif; font-size:clamp(84px,10.5vw,128px); line-height:0.95; color:var(--orange);
+    letter-spacing:0.04em; filter:blur(9px); opacity:0.9; display:block; font-variant-numeric:tabular-nums;
+    user-select:none;
+  }
+  .censor{
+    position:absolute; left:-10px; right:-10px; top:50%; height:52%; transform:translateY(-52%) rotate(-2.2deg);
+    background:#050403; border-top:2px solid var(--orange); border-bottom:2px solid var(--orange);
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    font-family:'JetBrains Mono',monospace; font-weight:600; font-size:clamp(11px,1.25vw,14px); letter-spacing:0.34em; color:var(--orange-2); white-space:nowrap;
+    box-shadow:0 10px 30px rgba(0,0,0,0.7);
+  }
+  .poster:hover .censor{ animation:jitter 0.28s steps(2) 2; }
+  @keyframes jitter{ 0%{ transform:translateY(-52%) rotate(-2.2deg) translateX(0);} 50%{ transform:translateY(-49%) rotate(-1.4deg) translateX(3px);} 100%{ transform:translateY(-52%) rotate(-2.2deg) translateX(0);} }
+  .poster-rows{ border-top:1px solid rgba(245,237,225,0.2); padding-top:14px; display:grid; gap:7px; }
+  .poster-row{ display:flex; justify-content:space-between; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; }
+  .poster-row span{ color:var(--bone-faint); }
+  .poster-row b{ color:var(--bone); font-weight:500; }
+  .poster-row b.soon{ color:var(--orange-2); animation:pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse{ 50%{ opacity:0.45;} }
+
+  .notify{
+    margin:72px auto 0; max-width:760px; text-align:center;
+    border:1px solid var(--line-strong); background:rgba(27,21,16,0.78); backdrop-filter:blur(8px);
+    padding:40px 28px 34px;
+  }
+  .notify h3{ font-size:clamp(28px,4.4vw,44px); line-height:1; color:var(--bone); margin:14px 0 10px; }
+  .notify p{ color:var(--bone-dim); font-size:16.5px; line-height:1.6; margin:0 auto 26px; max-width:500px; }
+  .notify-form{ display:grid; grid-template-columns:1fr; gap:12px; text-align:left; }
+  @media (min-width:640px){ .notify-form{ grid-template-columns:1fr 1fr; } .notify-form .full{ grid-column:1 / -1; } }
+  .notify-form label{ display:block; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--bone-faint); margin-bottom:6px; }
+  .notify-form label em{ font-style:normal; color:var(--bone-faint); opacity:0.7; letter-spacing:0.06em; text-transform:none; }
+  .notify-form input{
+    width:100%; background:rgba(5,4,3,0.7); border:1px solid var(--line-strong); border-radius:3px;
+    color:var(--bone); font-family:'Barlow',sans-serif; font-size:16px; padding:14px 14px;
+  }
+  .notify-form input::placeholder{ color:var(--bone-faint); opacity:0.7; }
+  .notify-form input:focus-visible{ outline:2px solid var(--orange); outline-offset:1px; border-color:var(--orange); }
+  .notify-form button{ cursor:pointer; justify-content:center; width:100%; font-size:18px; padding:17px 28px; }
+  .notify-form button:focus-visible, .poster:focus-visible{ outline:2px solid var(--bone); outline-offset:3px; }
+  .notify-status{ margin:16px 0 0; min-height:20px; font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:0.04em; color:var(--orange-2); }
+  .notify-status.err{ color:#ff8f8a; }
+  .notify-status:empty{ display:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    .trailer-title{ letter-spacing:0.03em; opacity:1; filter:none; }
+    .trailer-tagline, .poster{ opacity:1; transform:none; }
+    .trailer::before, .poster::after{ animation:none; }
+  }
 </style>
 
 <header class="nav">
@@ -254,6 +395,7 @@
       <span class="brand-word"><b>Legendarios</b><span>Tri&#8209;State</span></span>
     </a>
     <nav class="links">
+      <a href="#proximos">Pr&oacute;ximos TOPs</a>
       <a href="#mision">Misi&oacute;n</a>
       <a href="#galeria">Galer&iacute;a</a>
       <a href="#reto">El Reto</a>
@@ -300,6 +442,94 @@
       <span class="ticker-item">Disfruta el Camino</span>
     </div>
   </div>
+
+  <section class="trailer" id="proximos" aria-labelledby="proximos-title">
+    <div class="letterbox top"></div>
+    <div class="trailer-inner">
+      <div class="wrap">
+        <div class="trailer-intro">
+          <span class="rating-card">Este avance ha sido aprobado para <b>todos los Legendarios</b></span>
+          <h2 class="trailer-title" id="proximos-title">Pr&oacute;ximamente</h2>
+          <p class="trailer-tagline">Tres monta&ntilde;as. Tres llamados.</p>
+        </div>
+
+        <div class="posters">
+          <article class="poster" aria-label="Pr&oacute;ximo TOP 1 de 3: n&uacute;mero clasificado, fecha pr&oacute;ximamente">
+            <div class="poster-bg" data-bg="fogata"></div>
+            <span class="poster-index">Cap&iacute;tulo 01 / 03</span>
+            <span class="poster-rec" aria-hidden="true"><i></i>LGND</span>
+            <div class="poster-top">TOP</div>
+            <div class="poster-num" aria-hidden="true">
+              <span class="poster-digits" data-scramble>0000</span>
+              <span class="censor">CLASIFICADO</span>
+            </div>
+            <div class="poster-rows">
+              <div class="poster-row"><span>Fecha</span><b class="soon">Pr&oacute;ximamente</b></div>
+              <div class="poster-row"><span>Sede</span><b>Tri&#8209;State</b></div>
+            </div>
+          </article>
+
+          <article class="poster" aria-label="Pr&oacute;ximo TOP 2 de 3: n&uacute;mero clasificado, fecha pr&oacute;ximamente">
+            <div class="poster-bg" data-bg="marcha"></div>
+            <span class="poster-index">Cap&iacute;tulo 02 / 03</span>
+            <span class="poster-rec" aria-hidden="true"><i></i>LGND</span>
+            <div class="poster-top">TOP</div>
+            <div class="poster-num" aria-hidden="true">
+              <span class="poster-digits" data-scramble>0000</span>
+              <span class="censor">CLASIFICADO</span>
+            </div>
+            <div class="poster-rows">
+              <div class="poster-row"><span>Fecha</span><b class="soon">Pr&oacute;ximamente</b></div>
+              <div class="poster-row"><span>Sede</span><b>Tri&#8209;State</b></div>
+            </div>
+          </article>
+
+          <article class="poster" aria-label="Pr&oacute;ximo TOP 3 de 3: n&uacute;mero clasificado, fecha pr&oacute;ximamente">
+            <div class="poster-bg" data-bg="senal"></div>
+            <span class="poster-index">Cap&iacute;tulo 03 / 03</span>
+            <span class="poster-rec" aria-hidden="true"><i></i>LGND</span>
+            <div class="poster-top">TOP</div>
+            <div class="poster-num" aria-hidden="true">
+              <span class="poster-digits" data-scramble>0000</span>
+              <span class="censor">CLASIFICADO</span>
+            </div>
+            <div class="poster-rows">
+              <div class="poster-row"><span>Fecha</span><b class="soon">Pr&oacute;ximamente</b></div>
+              <div class="poster-row"><span>Sede</span><b>Tri&#8209;State</b></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="notify" id="avisame">
+          <span class="eyebrow">Lista de aviso</span>
+          <h3>S&eacute; el primero en saberlo.</h3>
+          <p>Ap&uacute;ntate y te avisamos en cuanto se revelen los n&uacute;meros, las fechas y se abran las inscripciones de los pr&oacute;ximos TOPs.</p>
+          <form class="notify-form" id="notify-form" novalidate>
+            <div>
+              <label for="nf-nombre">Nombre</label>
+              <input id="nf-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre completo" required />
+            </div>
+            <div>
+              <label for="nf-contacto">WhatsApp o correo</label>
+              <input id="nf-contacto" name="contacto" type="text" autocomplete="tel" placeholder="D&oacute;nde te avisamos" required />
+            </div>
+            <div class="full">
+              <label for="nf-lgnd"># de Legendario <em>(opcional &mdash; si ya tienes uno)</em></label>
+              <input id="nf-lgnd" name="legendario" type="text" inputmode="numeric" placeholder="Ej. 12345" />
+            </div>
+            <div class="full">
+              <button class="btn btn-solid" type="submit">
+                Av&iacute;same
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </form>
+          <p class="notify-status" id="notify-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <div class="letterbox bottom"></div>
+  </section>
 
   <section class="mission" id="mision">
     <div class="wrap mission-grid">
@@ -407,3 +637,74 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  /* ====== CONFIGURACI\u00d3N: a d\u00f3nde llegan los avisos ======
+     whatsapp: n\u00famero con c\u00f3digo de pa\u00eds, solo d\u00edgitos (ej. "19175551234")
+     email:    correo alterno si no hay WhatsApp */
+  var AVISOS = { whatsapp: "", email: "" };
+
+  var trailer = document.getElementById('proximos');
+  if(!trailer) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Reuse the gallery photos already on the page as blurred poster backdrops */
+  var pick = { fogata:'.g2 img', marcha:'.g3 img', senal:'.g7 img' };
+  trailer.querySelectorAll('.poster-bg').forEach(function(el){
+    var img = document.querySelector(pick[el.dataset.bg]);
+    if(img) el.style.backgroundImage = 'url("' + img.src + '")';
+  });
+
+  /* Scrambling, censored TOP numbers */
+  var digits = trailer.querySelectorAll('[data-scramble]');
+  function scramble(){
+    digits.forEach(function(d){
+      d.textContent = String(Math.floor(1000 + Math.random()*9000));
+    });
+  }
+  scramble();
+  var timer = null;
+  function start(){ if(!reduce && !timer) timer = setInterval(scramble, 90); }
+  function stop(){ clearInterval(timer); timer = null; }
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ trailer.classList.add('is-live'); start(); } else { stop(); }
+      });
+    }, { threshold:0.12 }).observe(trailer);
+  } else { trailer.classList.add('is-live'); start(); }
+
+  /* Notify-me form */
+  var form = document.getElementById('notify-form');
+  var status = document.getElementById('notify-status');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nombre = form.nombre.value.trim();
+    var contacto = form.contacto.value.trim();
+    var lgnd = form.legendario.value.trim();
+    status.className = 'notify-status';
+    if(!nombre || !contacto){
+      status.className = 'notify-status err';
+      status.textContent = 'Escribe tu nombre y un WhatsApp o correo para poder avisarte.';
+      (!nombre ? form.nombre : form.contacto).focus();
+      return;
+    }
+    var msg = 'Hola Legendarios Tri-State. Quiero que me avisen cuando comiencen los pr\u00f3ximos TOPs.\n'
+            + 'Nombre: ' + nombre + '\n'
+            + 'Contacto: ' + contacto + '\n'
+            + '# de Legendario: ' + (lgnd || 'a\u00fan no tengo');
+    var url;
+    if(AVISOS.whatsapp){ url = 'https://wa.me/' + AVISOS.whatsapp + '?text=' + encodeURIComponent(msg); }
+    else if(AVISOS.email){ url = 'mailto:' + AVISOS.email + '?subject=' + encodeURIComponent('Av\u00edsame de los pr\u00f3ximos TOPs') + '&body=' + encodeURIComponent(msg); }
+    else {
+      status.className = 'notify-status err';
+      status.textContent = 'La lista de aviso a\u00fan no est\u00e1 activa. Escr\u00edbenos por Instagram: @lgndtristate.';
+      return;
+    }
+    window.open(url, '_blank', 'noopener');
+    status.textContent = 'Listo, ' + nombre.split(' ')[0] + '. Env\u00eda el mensaje que se abri\u00f3 para quedar en la lista.';
+  });
+})();
+</script>
