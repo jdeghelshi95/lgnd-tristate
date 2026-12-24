@@ -640,10 +640,9 @@
 
 <script>
 (function(){
-  /* ====== CONFIGURACI\u00d3N: a d\u00f3nde llegan los avisos ======
-     whatsapp: n\u00famero con c\u00f3digo de pa\u00eds, solo d\u00edgitos (ej. "19175551234")
-     email:    correo alterno si no hay WhatsApp */
-  var AVISOS = { whatsapp: "", email: "" };
+  /* Sign-ups are stored in Supabase (table lgnd_top_avisos, insert-only public key) */
+  var AVISOS_URL = "https://qieuusmmsdtlgnsztwxz.supabase.co/rest/v1/lgnd_top_avisos";
+  var AVISOS_KEY = "sb_publishable_snMIBtvT4fHx52osZl_N4A_cb4x6gCV";
 
   var trailer = document.getElementById('proximos');
   if(!trailer) return;
@@ -685,26 +684,27 @@
     var contacto = form.contacto.value.trim();
     var lgnd = form.legendario.value.trim();
     status.className = 'notify-status';
-    if(!nombre || !contacto){
+    if(!nombre || contacto.length < 3){
       status.className = 'notify-status err';
       status.textContent = 'Escribe tu nombre y un WhatsApp o correo para poder avisarte.';
       (!nombre ? form.nombre : form.contacto).focus();
       return;
     }
-    var msg = 'Hola Legendarios Tri-State. Quiero que me avisen cuando comiencen los pr\u00f3ximos TOPs.\n'
-            + 'Nombre: ' + nombre + '\n'
-            + 'Contacto: ' + contacto + '\n'
-            + '# de Legendario: ' + (lgnd || 'a\u00fan no tengo');
-    var url;
-    if(AVISOS.whatsapp){ url = 'https://wa.me/' + AVISOS.whatsapp + '?text=' + encodeURIComponent(msg); }
-    else if(AVISOS.email){ url = 'mailto:' + AVISOS.email + '?subject=' + encodeURIComponent('Av\u00edsame de los pr\u00f3ximos TOPs') + '&body=' + encodeURIComponent(msg); }
-    else {
+    var btn = form.querySelector('button');
+    btn.disabled = true;
+    status.textContent = 'Enviando\u2026';
+    fetch(AVISOS_URL, {
+      method:'POST',
+      headers:{ 'apikey':AVISOS_KEY, 'Authorization':'Bearer ' + AVISOS_KEY, 'Content-Type':'application/json', 'Prefer':'return=minimal' },
+      body:JSON.stringify({ nombre:nombre.slice(0,120), contacto:contacto.slice(0,160), legendario:lgnd ? lgnd.slice(0,20) : null })
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      form.reset();
+      status.textContent = 'Listo, ' + nombre.split(' ')[0] + '. Est\u00e1s en la lista: te avisamos en cuanto comiencen los TOPs.';
+    }).catch(function(){
       status.className = 'notify-status err';
-      status.textContent = 'La lista de aviso a\u00fan no est\u00e1 activa. Escr\u00edbenos por Instagram: @lgndtristate.';
-      return;
-    }
-    window.open(url, '_blank', 'noopener');
-    status.textContent = 'Listo, ' + nombre.split(' ')[0] + '. Env\u00eda el mensaje que se abri\u00f3 para quedar en la lista.';
+      status.textContent = 'No pudimos guardar tu registro. Intenta de nuevo o escr\u00edbenos por Instagram: @lgndtristate.';
+    }).then(function(){ btn.disabled = false; });
   });
 })();
 </script>
